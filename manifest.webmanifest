@@ -1,0 +1,14 @@
+{
+  "name": "Gym Coach",
+  "short_name": "Gym Coach",
+  "description": "Beginner gym plan and camera-assisted form cues",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f2",
+  "theme_color": "#123e34",
+  "icons": [
+    {"src":"assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

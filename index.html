@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123e34">
+<meta name="description" content="A beginner-friendly gym plan and camera-assisted posture coach.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<title>Gym Coach</title>
+<style>
+:root{--bg:#f1f5f2;--card:#fff;--ink:#17251f;--muted:#61736a;--line:#dce6df;--accent:#1d745d;--accent2:#dff2e8;--warn:#fff2d7;--danger:#fde8e6;--good:#e1f4e8;--shadow:0 8px 25px rgba(22,53,40,.07);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #71bca1;outline-offset:2px}
+.top{background:linear-gradient(140deg,#123e34,#1e725c);color:#fff;padding:21px 18px 25px;border-radius:0 0 24px 24px}.top-inner,.wrap{max-width:640px;margin:0 auto}.brand{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c6e7d8;font-weight:700}.brandmark{width:28px;height:28px;border-radius:9px;background:#d4f1e2;color:#174d3e;display:grid;place-items:center;font-weight:900}.top h1{font-size:26px;line-height:1.15;margin:13px 0 6px;letter-spacing:-.03em}.top p{margin:0;color:#d7eae1;font-size:14px}.wrap{padding:17px 15px 28px}.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:0 0 13px;box-shadow:var(--shadow)}.eyebrow{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.09em}.section-title{font-size:19px;letter-spacing:-.02em;margin:3px 0 11px}.small{font-size:13px;color:var(--muted)}.muted{color:var(--muted)}.pill{display:inline-flex;align-items:center;border-radius:999px;background:var(--accent2);color:#1c624c;padding:4px 9px;font-size:11px;font-weight:800}.week-note{border-left:4px solid var(--accent);background:#f2faf5;padding:11px 12px;border-radius:10px;font-size:13px;margin:0 0 12px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0 14px}.day{min-width:0;border:1px solid var(--line);background:#fff;border-radius:11px;padding:7px 1px;color:var(--ink);font-size:11px;line-height:1.3;position:relative}.day b{display:block;font-size:16px;margin-top:2px}.day.gym:after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--accent)}.day.selected{background:var(--accent);color:#fff;border-color:var(--accent)}.day.selected:after{background:#fff}.day.today{outline:2px solid #82bea5;outline-offset:1px}.day-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.day-head h2{font-size:18px;margin:0}.exercise{border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0;background:#fff}.exercise-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.exercise h3{font-size:16px;margin:0 0 3px}.sets{display:flex;gap:7px;margin-top:12px}.setbox{width:42px;height:42px;border:1px solid #cbd9d0;border-radius:10px;display:grid;place-items:center;position:relative;font-weight:800;color:var(--muted)}.setbox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.setbox:has(input:checked){background:var(--accent);color:white;border-color:var(--accent)}.coach-link{background:transparent;border:0;color:var(--accent);font-weight:800;font-size:12px;padding:3px 0;white-space:nowrap}.check-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.check-row:last-child{border:0}.check-row input{width:21px;height:21px;accent-color:var(--accent);margin:2px 0 0;flex:none}.check-row strong{display:block;font-size:14px}.check-row span{display:block;color:var(--muted);font-size:12px}.progress{height:7px;border-radius:99px;background:#e5ede8;overflow:hidden;margin:8px 0 2px}.progress>div{height:100%;background:var(--accent);width:0;transition:width .2s}.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:800;background:var(--accent);color:#fff}.btn.secondary{background:#e5f2eb;color:#1d604b}.btn.ghost{background:#fff;color:var(--muted);border:1px solid var(--line)}.btn.danger{background:#fff1ef;color:#9e3a31}.btn:disabled{opacity:.45;cursor:not-allowed}.full{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}.tab{display:none}.tab.active{display:block}.nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.nav button{border:0;background:none;color:var(--muted);padding:7px 4px;border-radius:12px;font-size:11px;font-weight:700}.nav button span{display:block;font-size:19px;line-height:1.35}.nav button.active{background:var(--accent2);color:var(--accent)}
+/* coach */
+.coach-select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin:8px 0 10px}.camera-frame{position:relative;background:#101916;border-radius:16px;overflow:hidden;min-height:260px;display:grid;place-items:center;aspect-ratio:4/5}.camera-frame video{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.camera-frame canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.camera-placeholder{color:#d4e4db;text-align:center;padding:25px;max-width:300px}.camera-placeholder .cam-icon{font-size:35px;margin-bottom:5px}.camera-placeholder p{font-size:13px;color:#b4c8bd}.camera-status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin:10px 0}.dot{width:8px;height:8px;border-radius:100%;background:#9aaca2}.dot.live{background:#28a66f;box-shadow:0 0 0 4px #dff5e9}.feedback{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;background:#f8fbf9}.feedback.good{background:var(--good);border-color:#c8e8d4}.feedback.warn{background:var(--warn);border-color:#f1dfb7}.feedback h3{font-size:17px;margin:0 0 3px}.feedback p{font-size:13px;margin:0}.metric-row{display:flex;gap:8px;margin-top:10px}.metric{flex:1;background:#f2f6f3;border-radius:10px;padding:8px}.metric strong{display:block;font-size:16px}.metric span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.camera-guide{background:#f1f7f3;border-radius:12px;padding:11px;margin:10px 0}.camera-guide strong{font-size:13px;display:block}.camera-guide p{font-size:12px;color:var(--muted);margin:3px 0 0}.bullet{margin:5px 0 0;padding-left:18px;font-size:13px}.disclaimer{background:#fff8e8;border:1px solid #eee0bf;border-radius:12px;padding:11px;font-size:12px;color:#66512a;margin-top:12px}.guide-item{padding:12px 0;border-bottom:1px solid var(--line)}.guide-item:last-child{border:0}.guide-item strong{display:block}.guide-item span{font-size:13px;color:var(--muted)}.footnote{font-size:11px;color:var(--muted);text-align:center;padding:10px}
+@media(min-width:560px){.top{padding-left:24px;padding-right:24px}.wrap{padding:20px 20px 35px}.camera-frame{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand"><span class="brandmark">G</span> GYM COACH · BEGINNER MODE</div><h1>Train with better form.</h1><p>Your workout plan, set tracker and camera-assisted movement cues in one place.</p></div></header>
+<main class="wrap">
+<section id="planTab" class="tab active">
+  <div class="panel">
+    <div class="eyebrow" id="weekLabel">4-week starter plan</div>
+    <div class="day-head"><h2 id="selectedDayTitle">Your workout</h2><span class="pill" id="dayType">GYM DAY</span></div>
+    <div class="days" id="days"></div>
+    <p class="week-note" id="weekNote"></p>
+    <div class="day-head"><div><div class="eyebrow">Session progress</div><strong id="progressText">0 of 0 complete</strong></div><span class="pill" id="setCountPill">Sets</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+  <div id="workoutView"></div>
+  <div class="panel">
+    <div class="eyebrow">Daily habits</div><h2 class="section-title">Every day</h2>
+    <div id="dailyTargets"></div>
+  </div>
+  <div class="actions"><button class="btn ghost" id="resetDay">Clear this day</button><button class="btn secondary" id="goCoach">Open form coach</button></div>
+</section>
+
+<section id="coachTab" class="tab">
+  <div class="panel">
+    <div class="eyebrow">Live camera · on-device pose tracking</div><h2 class="section-title">Form coach</h2>
+    <p class="small">Choose an exercise, set your phone at the recommended angle, then start the camera. Keep your entire body in frame.</p>
+    <label for="exerciseSelect" class="eyebrow">Exercise</label>
+    <select id="exerciseSelect" class="coach-select"></select>
+    <div class="camera-guide" id="cameraGuide"></div>
+    <div class="camera-frame" id="cameraFrame">
+      <video id="camera" playsinline muted></video><canvas id="overlay"></canvas>
+      <div class="camera-placeholder" id="cameraPlaceholder"><div class="cam-icon">📱</div><strong>Camera is off</strong><p>Set your phone securely at waist height or follow the exercise setup instructions below.</p></div>
+    </div>
+    <div class="camera-status"><span class="dot" id="statusDot"></span><span id="cameraStatus">Camera stopped</span><span style="margin-left:auto" id="fpsLabel"></span></div>
+    <div class="actions"><button class="btn full" id="startCamera">Start camera & analyse</button><button class="btn ghost" id="switchCamera" disabled>Switch camera</button><button class="btn danger" id="stopCamera" disabled>Stop</button></div>
+    <div class="feedback" id="feedback"><h3>Ready when you are</h3><p>Start the camera to see the pose skeleton and exercise-specific cues.</p></div>
+    <div class="metric-row"><div class="metric"><strong id="repCount">0</strong><span>Reps detected</span></div><div class="metric"><strong id="formMetric">—</strong><span>Pose signal</span></div><div class="metric"><strong id="angleMetric">—</strong><span>Joint angle</span></div></div>
+    <div class="disclaimer"><strong>Important:</strong> This is an experimental visual guide, not a certified form assessment. A single phone camera cannot reliably judge every joint, load, machine setup or spinal position. Stop if you feel pain, dizziness, chest discomfort or unusual breathlessness. Ask a gym trainer to check your setup before working with weights.</div>
+  </div>
+  <div class="panel"><div class="eyebrow">Before each set</div><h2 class="section-title">Camera setup checklist</h2>
+    <div class="check-row"><input type="checkbox"><div><strong>Phone is stable</strong><span>Use a tripod or secure shelf. Never balance it where it can fall.</span></div></div>
+    <div class="check-row"><input type="checkbox"><div><strong>Whole body is visible</strong><span>Head, shoulders, hips, knees and feet should stay inside the frame.</span></div></div>
+    <div class="check-row"><input type="checkbox"><div><strong>Good lighting and clear view</strong><span>Avoid mirrors, other people crossing the frame and loose clothing that hides joints.</span></div></div>
+    <div class="check-row"><input type="checkbox"><div><strong>Start with very light resistance</strong><span>Practise the movement slowly before increasing weight.</span></div></div>
+  </div>
+</section>
+
+<section id="guideTab" class="tab">
+  <div class="panel"><div class="eyebrow">Beginner essentials</div><h2 class="section-title">How to use the coach</h2>
+    <div class="guide-item"><strong>1. Learn the movement first</strong><span>Ask a trainer to demonstrate the machine and check seat position, range of motion and safe loading. Camera feedback comes second.</span></div>
+    <div class="guide-item"><strong>2. Match the camera angle</strong><span>Side view is useful for squat, hip hinge, plank and glute bridge. Front view is useful for shoulder symmetry and upright carries.</span></div>
+    <div class="guide-item"><strong>3. Move slowly</strong><span>Use a weight that lets you control every rep. Do not chase the rep counter or force a range of motion.</span></div>
+    <div class="guide-item"><strong>4. Treat feedback as a prompt</strong><span>Landmark tracking can estimate visible body positions. It does not understand pain, effort, resistance, balance under load or all compensations.</span></div>
+    <div class="guide-item"><strong>5. Keep your training log</strong><span>Tick off each set and daily habit in the Plan tab. Progress gradually and keep rest days.</span></div>
+  </div>
+  <div class="panel"><div class="eyebrow">Your plan's weekly progression</div><h2 class="section-title">Four weeks</h2>
+    <div class="guide-item"><strong>Week 1 · Learn</strong><span>2 sets per exercise. Keep about 3 reps in reserve and focus on technique.</span></div>
+    <div class="guide-item"><strong>Week 2 · Build consistency</strong><span>3 sets per exercise. Keep 2–3 reps in reserve.</span></div>
+    <div class="guide-item"><strong>Week 3 · Progress gradually</strong><span>3 sets. Add one small weight step only where you completed 12 clean reps. Keep steps at 8,000+.</span></div>
+    <div class="guide-item"><strong>Week 4 · Consolidate</strong><span>3 sets. Keep 1–2 reps in reserve. Repeat the body-scale scan on 26 December under the same morning conditions as the previous scan.</span></div>
+  </div>
+  <div class="panel"><div class="eyebrow">Privacy</div><h2 class="section-title">Camera and data</h2><p class="small">The camera stream is analysed in your browser on your device. This app does not upload or save camera footage. The pose model and code are downloaded from Google/jsDelivr when the coach first loads, so an internet connection is required for the first use. Your workout ticks are stored in this browser on this device.</p></div>
+</section>
+<div class="footnote">Gym Coach · Personal training aid · Not medical or professional coaching advice</div>
+</main>
+<nav class="nav" aria-label="Main navigation"><button data-tab="planTab" class="active"><span>🗓️</span>My plan</button><button data-tab="coachTab"><span>🎥</span>Form coach</button><button data-tab="guideTab"><span>📘</span>Guide</button></nav>
+<script>
+const MS=86400000,START=new Date(2026,10,28),SCAN='2026-12-26';
+const WEEK_NOTES=[
+ 'Week 1: 2 sets per exercise. Keep about 3 reps in reserve. Learn the movement and build the habit.',
+ 'Week 2: 3 sets per exercise. Keep 2–3 reps in reserve. Make consistency your priority.',
+ 'Week 3: 3 sets. Add one small weight step only on lifts where you completed 12 clean reps. Keep steps at 8,000+.',
+ 'Week 4: 3 sets. Keep 1–2 reps in reserve. Repeat your scan on Sat 26 Dec in the morning, before eating.'
+];
+const PLAN={6:0,2:1,4:2};
+const DAYS=[
+ {name:'Day 1 · Full body',ex:[
+  ['Leg press','10–12 reps','Feet about shoulder-width apart. Lower with control; do not lock your knees at the top.'],
+  ['Chest press machine','10–12 reps','Set the seat so handles are around mid-chest. Keep shoulder blades supported and elbows slightly tucked.'],
+  ['Lat pulldown','10–12 reps','Pull the bar toward your upper chest. Avoid swinging or leaning far back.'],
+  ['Plank','20–30 sec','Keep head, shoulders, hips and ankles in one line. Breathe steadily.'] ]},
+ {name:'Day 2 · Full body',ex:[
+  ['Goblet squat','10 reps','Hold one light dumbbell at your chest. Keep your chest comfortable and knees tracking in line with your toes.'],
+  ['Seated row machine','10–12 reps','Sit tall and pull elbows back. Avoid shrugging or using momentum.'],
+  ['Dumbbell shoulder press','10 reps','Start light, sit with back support and press through a comfortable range without arching your back.'],
+  ['Glute bridge','12 reps','Push through your heels and squeeze your glutes. Avoid pushing into an exaggerated lower-back arch.'] ]},
+ {name:'Day 3 · Full body',ex:[
+  ['Leg press','10–12 reps','Use the same setup as Day 1. Increase load only if every rep remains controlled.'],
+  ['Incline dumbbell press','10 reps','Use light dumbbells. Lower slowly and keep your wrists stacked over your elbows.'],
+  ['Cable or machine row','10–12 reps','Keep chest lifted and pull elbows back without shrugging.'],
+  ['Dumbbell Romanian deadlift','10 reps','Use light dumbbells. Push hips back, keep a comfortable soft knee bend and keep weights close to your legs.'],
+  ['Farmer’s carry','30 sec','Hold light dumbbells at your sides. Stand tall and walk with short, controlled steps.'] ]}
+];
+const DAILY=[['wt','Weigh yourself','Morning, after the bathroom and before eating.'],['prot','Protein target','Your plan target: 110 g or more (about 115 g).'],['cal','Calories','Your plan target: about 1,800 kcal.'],['steps','Steps','Aim for 8,000+ steps.'],['water','Water','Your plan target: 2.5–3 litres.'],['sleep','Sleep','Aim for 7–8 hours.']];
+const EX_META={
+ 'Leg press':{view:'Side-on',tip:'Place the phone side-on, roughly at hip height. Keep your pelvis, knees and feet visible. The camera cannot see the machine settings or judge load.',mode:'generic'},
+ 'Chest press machine':{view:'Front or slight side',tip:'Frame your shoulders, elbows and wrists. Ask a trainer to adjust the seat and handles before your first working set.',mode:'generic'},
+ 'Lat pulldown':{view:'Front or slight side',tip:'Frame your upper body, elbows and hands. The camera cannot see the bar path or verify the machine setup.',mode:'generic'},
+ 'Plank':{view:'Side-on',tip:'Place the phone at about hip height, side-on. Keep your head, shoulders, hips and ankles in frame.',mode:'plank'},
+ 'Goblet squat':{view:'Side-on',tip:'Place the phone 2–3 metres away at hip height. A side view helps estimate knee bend; it cannot verify knee tracking from the front.',mode:'squat'},
+ 'Seated row machine':{view:'Side or front',tip:'Frame shoulders, elbows and hips. The camera cannot see cable tension or confirm the machine setup.',mode:'generic'},
+ 'Dumbbell shoulder press':{view:'Front-on',tip:'Place the phone straight in front at chest height. Keep both shoulders, elbows and hands visible.',mode:'press'},
+ 'Glute bridge':{view:'Side-on, low angle',tip:'Place the phone low and side-on so shoulder, hip and knee stay visible throughout the movement.',mode:'bridge'},
+ 'Incline dumbbell press':{view:'Front or slight side',tip:'Frame both shoulders, elbows and wrists. Ask a trainer to check bench angle and dumbbell setup.',mode:'generic'},
+ 'Dumbbell Romanian deadlift':{view:'Side-on',tip:'Place the phone at hip height, 2–3 metres away. Keep shoulder, hip, knee and ankle visible. A 2D camera cannot confirm spinal neutrality.',mode:'hinge'},
+ 'Farmer’s carry':{view:'Front-on',tip:'Place the phone at waist-to-chest height with your full body and walking path visible. Keep the walkway clear.',mode:'carry'},
+ 'Cable or machine row':{view:'Side or front',tip:'Frame shoulders, elbows and hips. The coach only gives general alignment prompts, not cable-path analysis.',mode:'generic'}
+};
+const $=id=>document.getElementById(id);let store={};try{store=JSON.parse(localStorage.getItem('gymCoachTicks')||'{}')}catch(e){}
+let now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());let back=(today.getDay()+1)%7;let weekStart=new Date(today.getFullYear(),today.getMonth(),today.getDate()-back);if(weekStart<START)weekStart=START;let weekNo=Math.max(1,Math.round((weekStart-START)/(7*MS))+1);let weekIndex=Math.min(weekNo,4)-1;let selected=Math.max(0,Math.min(6,Math.round((today-weekStart)/MS)));
+function save(){try{localStorage.setItem('gymCoachTicks',JSON.stringify(store))}catch(e){}}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function checked(key){return !!store[key]}
+function addCheck(parent,date,id,title,desc){let row=document.createElement('label');row.className='check-row';let input=document.createElement('input');input.type='checkbox';input.checked=checked(date+'|'+id);let wrap=document.createElement('div');let strong=document.createElement('strong');strong.textContent=title;wrap.appendChild(strong);if(desc){let span=document.createElement('span');span.textContent=desc;wrap.appendChild(span)}input.addEventListener('change',()=>{let k=date+'|'+id;if(input.checked)store[k]=1;else delete store[k];save();updateProgress()});row.append(input,wrap);parent.appendChild(row)}
+function renderDays(){let host=$('days');host.innerHTML='';for(let k=0;k<7;k++){let d=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+k);let b=document.createElement('button');b.className='day'+(PLAN[d.getDay()]!==undefined?' gym':'')+(k===selected?' selected':'')+(iso(d)===iso(today)?' today':'');b.innerHTML='<span>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+'</span><b>'+d.getDate()+'</b>';b.addEventListener('click',()=>{selected=k;render()});host.appendChild(b)}}
+function render(){let week=weekNo>4?'Week 4 · repeat':'Week '+weekNo;$('weekLabel').textContent=week+' of your 4-week starter plan';$('weekNote').textContent=WEEK_NOTES[weekIndex]+' Nutrition and body-measurement targets below are carried over from your original plan; this app has not individually assessed them.';renderDays();let date=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+selected),key=iso(date),pi=PLAN[date.getDay()],gym=pi!==undefined;let title=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][date.getDay()];$('selectedDayTitle').textContent=title+' · '+date.getDate()+' '+date.toLocaleString('en',{month:'short'});$('dayType').textContent=gym?'GYM DAY':'REST DAY';$('setCountPill').textContent=gym?(weekIndex===0?'2 sets':'3 sets'):'Recovery';let host=$('workoutView');host.innerHTML='';
+ if(gym){let intro=document.createElement('div');intro.className='panel';intro.innerHTML='<div class="eyebrow">Today’s workout</div><h2 class="section-title">'+DAYS[pi].name+'</h2><p class="small">Warm up for 5–10 minutes with easy walking. Rest 60–90 seconds between sets. Choose a light load that lets you control every repetition.</p>';addCheck(intro,key,'warm','Warm up','5–10 minutes of easy walking.');host.appendChild(intro);
+ DAYS[pi].ex.forEach((ex,i)=>{let card=document.createElement('article');card.className='exercise';let meta=EX_META[ex[0]]||EX_META['Cable or machine row'];card.innerHTML='<div class="exercise-top"><div><h3>'+ex[0]+'</h3><div class="small">'+(weekIndex===0?'2':'3')+' sets · '+ex[1]+'</div></div><button class="coach-link" data-ex="'+ex[0]+'">FORM TIPS ↗</button></div><p class="small" style="margin:8px 0 0">'+ex[2]+'</p><div class="sets" aria-label="Completed sets"></div>';
+ let setHost=card.querySelector('.sets');for(let j=0;j<(weekIndex===0?2:3);j++){let label=document.createElement('label');label.className='setbox';let input=document.createElement('input');input.type='checkbox';input.checked=checked(key+'|e'+i+'s'+j);input.setAttribute('aria-label','Set '+(j+1)+' completed');input.addEventListener('change',()=>{let k=key+'|e'+i+'s'+j;if(input.checked)store[k]=1;else delete store[k];save();updateProgress()});label.append(input,document.createTextNode(String(j+1)));setHost.appendChild(label)}
+ card.querySelector('.coach-link').addEventListener('click',()=>openCoach(ex[0]));host.appendChild(card)});
+ let after=document.createElement('div');after.className='panel';after.innerHTML='<div class="eyebrow">After training</div>';addCheck(after,key,'cool','Cool down','5 minutes of easy walking and light stretching.');addCheck(after,key,'shake','Protein shake','20 g protein, mixed with water, within 2 hours.');host.appendChild(after);
+ }else{let rest=document.createElement('div');rest.className='panel';rest.innerHTML='<div class="eyebrow">Recovery day</div><h2 class="section-title">Rest and recover</h2><p class="small">No lifting today. Keep movement easy and allow your body to recover.</p>';addCheck(rest,key,'walk','Easy walk','Aim for 8,000+ steps in total, at a comfortable pace.');addCheck(rest,key,'mob','Light stretching','10 minutes, especially hips, back and shoulders.');host.appendChild(rest)}
+ let daily=$('dailyTargets');daily.innerHTML='';DAILY.forEach(x=>addCheck(daily,key,x[0],x[1],x[2]));if(date.getDay()===6)addCheck(daily,key,'waist','Measure your waist','At navel level, once a week, under similar conditions.');if(key===SCAN)addCheck(daily,key,'scan','Repeat body-scale scan','Morning, before eating; use the same scale and conditions as your 23 Nov scan. Your source plan lists 70.25 kg and 23.8% as the comparison baseline.');updateProgress()}
+function updateProgress(){let count=0,total=0;document.querySelectorAll('#workoutView input[type=checkbox],#dailyTargets input[type=checkbox]').forEach(x=>{total++;if(x.checked)count++});$('progressText').textContent=count+' of '+total+' complete';$('progressBar').style.width=(total?100*count/total:0)+'%'}
+$('resetDay').addEventListener('click',()=>{let d=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+selected),prefix=iso(d)+'|';Object.keys(store).forEach(k=>{if(k.startsWith(prefix))delete store[k]});save();render()});
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='coachTab')scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));$('goCoach').addEventListener('click',()=>showTab('coachTab'));
+
+// Camera-assisted posture feedback. All interpretation is intentionally conservative.
+const select=$('exerciseSelect');Object.keys(EX_META).forEach(name=>{let o=document.createElement('option');o.value=name;o.textContent=name;select.appendChild(o)});
+let currentExercise='Goblet squat',facing='environment',stream=null,landmarker=null,drawing=null,raf=0,lastVideoTime=-1,lastFrame=0,repCount=0,phase='up',lastAngle=null,frameCount=0,fpsStart=0;
+function chooseExercise(name){currentExercise=name;select.value=name;let m=EX_META[name]||EX_META['Cable or machine row'];let cue='';for(const day of DAYS){const found=day.ex.find(x=>x[0]===name);if(found){cue=found[2];break}}$('cameraGuide').innerHTML='<strong>Recommended camera angle: '+m.view+'</strong><p>'+m.tip+'</p>'+(cue?'<p style="margin-top:7px"><b>Movement reminder:</b> '+cue+'</p>':'');$('repCount').textContent='0';repCount=0;phase='up';lastAngle=null;$('feedback').className='feedback';$('feedback').innerHTML='<h3>'+name+'</h3><p>Start the camera when your phone is safely positioned. Feedback appears when your body landmarks are visible.</p>';$('formMetric').textContent='—';$('angleMetric').textContent='—'}
+select.addEventListener('change',()=>chooseExercise(select.value));function openCoach(name){chooseExercise(name);showTab('coachTab')};chooseExercise(currentExercise);
+const video=$('camera'),canvas=$('overlay'),ctx=canvas.getContext('2d');
+function setStatus(msg,live=false){$('cameraStatus').textContent=msg;$('statusDot').classList.toggle('live',live)}
+async function loadLandmarker(){if(landmarker)return landmarker;setStatus('Loading pose model…');const {FilesetResolver,PoseLandmarker,DrawingUtils}=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs');const vision=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/wasm');const options={baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'GPU'},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.55,minPosePresenceConfidence:.55,minTrackingConfidence:.55};try{landmarker=await PoseLandmarker.createFromOptions(vision,options)}catch(gpuError){options.baseOptions.delegate='CPU';landmarker=await PoseLandmarker.createFromOptions(vision,options)}drawing=new DrawingUtils(ctx);window._PoseLandmarker=PoseLandmarker;return landmarker}
+async function startCamera(){try{if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){throw new Error('Camera access needs HTTPS. Deploy this app to a secure HTTPS address, then open it in Chrome or Safari.')}$('startCamera').disabled=true;setStatus('Preparing camera…');await loadLandmarker();stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:960},height:{ideal:720}}});video.srcObject=stream;await video.play();$('cameraPlaceholder').style.display='none';$('cameraFrame').style.aspectRatio=video.videoWidth+'/'+video.videoHeight;canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('switchCamera').disabled=false;$('stopCamera').disabled=false;$('startCamera').textContent='Camera running';setStatus('Camera live · keep full body in frame',true);lastVideoTime=-1;fpsStart=performance.now();frameCount=0;loop()}catch(err){setStatus('Camera not started');$('feedback').className='feedback warn';$('feedback').innerHTML='<h3>Could not start camera</h3><p>'+String(err.message||err)+'</p>';stopCamera(false)}finally{$('startCamera').disabled=false}}
+function stopCamera(update=true){cancelAnimationFrame(raf);raf=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}video.pause();video.srcObject=null;ctx.clearRect(0,0,canvas.width,canvas.height);$('cameraPlaceholder').style.display='block';$('switchCamera').disabled=true;$('stopCamera').disabled=true;$('startCamera').textContent='Start camera & analyse';setStatus('Camera stopped');$('fpsLabel').textContent='';if(update){$('feedback').className='feedback';$('feedback').innerHTML='<h3>Camera stopped</h3><p>Your camera preview has been closed.</p>'}}
+$('startCamera').addEventListener('click',startCamera);$('stopCamera').addEventListener('click',()=>stopCamera());$('switchCamera').addEventListener('click',async()=>{if(!stream)return;facing=facing==='environment'?'user':'environment';stopCamera(false);await startCamera()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)stopCamera()});
+function angle(a,b,c){let ab=[a.x-b.x,a.y-b.y],cb=[c.x-b.x,c.y-b.y];let dot=ab[0]*cb[0]+ab[1]*cb[1],mag=Math.hypot(...ab)*Math.hypot(...cb);return mag?Math.acos(Math.max(-1,Math.min(1,dot/mag)))*180/Math.PI:NaN}
+function bestSide(lm){let sides=[[11,23,25,27],[12,24,26,28]];let score=sides.map(s=>s.reduce((n,i)=>n+(lm[i]?.visibility??0),0));return score[0]>=score[1]?sides[0]:sides[1]}
+function visible(lm,ids){return ids.every(i=>lm[i]&&(lm[i].visibility??0)>.45)}
+function feedbackFor(lm){let meta=EX_META[currentExercise]||EX_META['Cable or machine row'],mode=meta.mode;let msg='Pose detected. Move slowly and follow the setup cues above.';let mood='';let measured=null,unit='°',metric='—';let side=bestSide(lm),[sh,hip,knee,ank]=side;
+ if(mode==='generic'){return {msg:'Your pose is visible. Use the written technique cues and ask a trainer to check the movement and machine setup. This camera view does not analyse the full exercise.',mood:'',metric:'Tracking',angle:'—',rep:repCount}}
+ if(mode==='squat'){
+  if(!visible(lm,[hip,knee,ank]))return {msg:'Move back until your hip, knee and ankle are clearly visible. Keep the camera side-on.',mood:'warn',metric:'Reposition',angle:'—',rep:repCount};
+  measured=angle(lm[hip],lm[knee],lm[ank]);metric='Knee angle';
+  if(measured>155){msg='Stand tall and reset. Begin the next rep by bending your hips and knees together.';mood='good';if(phase==='down')repCount++;phase='up'}else if(measured>115){msg='Lower slowly to a comfortable depth. Keep your whole foot grounded; do not force the range.';mood=''}else{msg='You are near the bottom of the movement. Pause only if comfortable, then stand smoothly. A side view cannot check knee tracking from the front.';mood='good';phase='down'}
+ }
+ if(mode==='plank'){
+  if(!visible(lm,[sh,hip,ank]))return {msg:'Move the phone so your shoulder, hip and ankle are all visible in side view.',mood:'warn',metric:'Reposition',angle:'—',rep:repCount};
+  measured=angle(lm[sh],lm[hip],lm[ank]);metric='Body-line angle';
+  if(measured>=160){msg='Your visible body line looks fairly straight. Brace gently, keep breathing and avoid holding your breath.';mood='good'}else if(measured>=145){msg='Try bringing your hips into line with your shoulders and ankles. Keep the hold short and controlled.';mood='warn'}else{msg='Reset your plank. Your hips appear out of line; avoid sagging or piking. Shorten the hold if needed.';mood='warn'}
+ }
+ if(mode==='hinge'){
+  if(!visible(lm,[sh,hip,knee]))return {msg:'Move back until shoulder, hip and knee are visible from the side.',mood:'warn',metric:'Reposition',angle:'—',rep:repCount};
+  measured=angle(lm[sh],lm[hip],lm[knee]);metric='Hip angle';
+  let kneeAng=visible(lm,[hip,knee,ank])?angle(lm[hip],lm[knee],lm[ank]):null;
+  if(measured>160){msg='At the top: soften your knees, then start by pushing your hips backwards. Keep the dumbbells close.';mood='good';if(phase==='down')repCount++;phase='up'}else if(measured>115){msg='You are hinging. Keep the weights close to your legs and stop the descent before your back position changes.';mood='good';phase='down'}else{msg='Reduce the range and return smoothly. The camera cannot verify spinal neutrality—ask a trainer to check your hinge.';mood='warn';phase='down'}
+  if(kneeAng!==null&&kneeAng<125)msg+=' Your knees look quite bent; keep a soft, fairly consistent knee bend for this hinge.';
+ }
+ if(mode==='bridge'){
+  if(!visible(lm,[sh,hip,knee]))return {msg:'Frame shoulder, hip and knee in side view, close to floor level.',mood:'warn',metric:'Reposition',angle:'—',rep:repCount};
+  measured=angle(lm[sh],lm[hip],lm[knee]);metric='Hip angle';
+  if(measured>=150){msg='At the top: squeeze your glutes, keep ribs down and avoid over-arching your lower back.';mood='good';if(phase==='down')repCount++;phase='up'}else if(measured>=105){msg='Lift your hips by squeezing your glutes. Aim for a comfortable line from shoulders through hips to knees.';phase='down'}else{msg='You are near the bottom. Keep feet planted and move smoothly; do not bounce.';phase='down'}
+ }
+ if(mode==='press'){
+  if(!visible(lm,[11,12,13,14,15,16]))return {msg:'Frame both shoulders, elbows and wrists from the front.',mood:'warn',metric:'Reposition',angle:'—',rep:repCount};
+  let left=lm[15].y<lm[11].y,right=lm[16].y<lm[12].y;let diff=Math.abs((lm[15].y-lm[11].y)-(lm[16].y-lm[12].y));
+  if(diff>.11){msg='One arm appears to be moving higher than the other. Reduce the weight and press evenly through a comfortable range.';mood='warn'}else if(left&&right){msg='Both hands are above shoulder level. Keep ribs down and avoid leaning back to finish the press.';mood='good'}else{msg='Press smoothly without arching your back. Stop at a pain-free range and keep wrists aligned over elbows.';mood=''}metric='Arm symmetry';measured=diff*100;unit='%';
+ }
+ if(mode==='carry'){
+  if(!visible(lm,[11,12,23,24]))return {msg:'Move back until both shoulders and hips are visible. Keep your full body in frame.',mood:'warn',metric:'Reposition',angle:'—',rep:repCount};
+  let shoulderX=(lm[11].x+lm[12].x)/2,shoulderY=(lm[11].y+lm[12].y)/2,hipX=(lm[23].x+lm[24].x)/2,hipY=(lm[23].y+lm[24].y)/2;measured=Math.atan2(Math.abs(shoulderX-hipX),Math.abs(shoulderY-hipY))*180/Math.PI;metric='Torso lean';
+  if(measured<12){msg='Your visible torso looks fairly upright. Walk slowly, keep shoulders relaxed and avoid rushing.';mood='good'}else{msg='You appear to be leaning to one side or forward. Reduce the load, stand tall and keep shoulders over hips.';mood='warn'}
+ }
+ return {msg,mood,metric,angle:Number.isFinite(measured)?Math.round(measured)+unit:'—',rep:repCount};
+}
+const CONNECTIONS=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32],[0,11],[0,12]];
+function drawPose(lm){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.lineWidth=4;ctx.strokeStyle='#55d6a6';ctx.fillStyle='#f5fff9';for(let [a,b] of CONNECTIONS){if(lm[a]?.visibility>.35&&lm[b]?.visibility>.35){ctx.beginPath();ctx.moveTo(lm[a].x*canvas.width,lm[a].y*canvas.height);ctx.lineTo(lm[b].x*canvas.width,lm[b].y*canvas.height);ctx.stroke()}}for(let p of lm){if((p.visibility??0)>.4){ctx.beginPath();ctx.arc(p.x*canvas.width,p.y*canvas.height,4,0,Math.PI*2);ctx.fill()}}}
+function loop(){if(!stream||!landmarker)return;raf=requestAnimationFrame(loop);if(video.readyState<2||video.currentTime===lastVideoTime)return;let now=performance.now();if(now-lastFrame<65)return;lastFrame=now;lastVideoTime=video.currentTime;try{let result=landmarker.detectForVideo(video,now);frameCount++;if(now-fpsStart>1500){$('fpsLabel').textContent=Math.round(frameCount*1000/(now-fpsStart))+' fps';frameCount=0;fpsStart=now}let lm=result.landmarks?.[0];if(!lm){ctx.clearRect(0,0,canvas.width,canvas.height);$('feedback').className='feedback warn';$('feedback').innerHTML='<h3>Move into view</h3><p>Step back, improve the lighting and keep your full body visible.</p>';$('formMetric').textContent='No pose';$('angleMetric').textContent='—';return}drawPose(lm);let f=feedbackFor(lm);$('feedback').className='feedback '+(f.mood||'');$('feedback').innerHTML='<h3>'+(f.mood==='good'?'Looks good':f.mood==='warn'?'Adjust your position':'Live cue')+'</h3><p>'+f.msg+'</p>';$('repCount').textContent=f.rep;$('formMetric').textContent=f.metric;$('angleMetric').textContent=f.angle}catch(e){console.warn(e);setStatus('Pose tracking paused',false)}}
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>

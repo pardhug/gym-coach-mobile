@@ -65,7 +65,7 @@
 <section id="guideTab" class="tab">
   <div class="panel"><div class="eyebrow">Beginner essentials</div><h2 class="section-title">How to use the coach</h2>
     <div class="guide-item"><strong>1. Learn the movement first</strong><span>Ask a trainer to demonstrate the machine and check seat position, range of motion and safe loading. Camera feedback comes second.</span></div>
-    <div class="guide-item"><strong>2. Match the camera angle</strong><span>Side view can estimate visible bend in a squat, hip hinge or bridge. Front view may show shoulder height differences. These 2D views cannot assess balance, forward lean, joint loading or safe form.</span></div>
+    <div class="guide-item"><strong>2. Match the camera angle</strong><span>Side view can estimate visible bend in a squat, hip hinge, bridge or push-up. Front view may show shoulder height differences. These 2D views cannot assess balance, forward lean, joint loading or safe form.</span></div>
     <div class="guide-item"><strong>3. Move slowly</strong><span>Use a weight that lets you control every rep. Do not chase the rep counter or force a range of motion.</span></div>
     <div class="guide-item"><strong>4. Treat feedback as a prompt</strong><span>Landmark tracking can estimate visible body positions. It does not understand pain, effort, resistance, balance under load or all compensations.</span></div>
     <div class="guide-item"><strong>5. Keep your training log</strong><span>Tick off each set and daily habit in the Plan tab. Progress gradually and keep rest days.</span></div>
@@ -120,6 +120,7 @@ const EX_META={
  'Glute bridge':{view:'Side-on, low angle',tip:'Place the phone low and side-on so shoulder, hip and knee stay visible throughout the movement.',mode:'bridge'},
  'Incline dumbbell press':{view:'Front or slight side',tip:'Frame both shoulders, elbows and wrists. Ask a trainer to check bench angle and dumbbell setup.',mode:'generic'},
  'Dumbbell Romanian deadlift':{view:'Side-on',tip:'Place the phone at hip height, 2–3 metres away. Keep shoulder, hip, knee and ankle visible. A 2D camera cannot confirm spinal neutrality.',mode:'hinge'},
+ 'Push-up':{view:'Side-on',tip:'Place the phone low and side-on, far enough away to frame shoulder, elbow, wrist, hip and ankle. This cue is tuned for a straight-leg push-up; knee-supported variations may not match its body-line estimate.',mode:'pushup'},
  'Farmer’s carry':{view:'Front-on',tip:'Place the phone at waist-to-chest height with your full body and walking path visible. Keep the walkway clear.',mode:'carry'},
  'Cable or machine row':{view:'Side or front',tip:'Frame shoulders, elbows and hips. The coach only gives general alignment prompts, not cable-path analysis.',mode:'generic'}
 };
@@ -216,6 +217,7 @@ function stopCamera(update=true){cancelAnimationFrame(raf);raf=0;if(stream){stre
 $('startCamera').addEventListener('click',startCamera);$('stopCamera').addEventListener('click',()=>stopCamera());$('switchCamera').addEventListener('click',async()=>{if(!stream)return;facing=facing==='environment'?'user':'environment';stopCamera(false);await startCamera()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)stopCamera()});
 function angle(a,b,c){let ab=[a.x-b.x,a.y-b.y],cb=[c.x-b.x,c.y-b.y];let dot=ab[0]*cb[0]+ab[1]*cb[1],mag=Math.hypot(...ab)*Math.hypot(...cb);return mag?Math.acos(Math.max(-1,Math.min(1,dot/mag)))*180/Math.PI:NaN}
 function bestSide(lm){let sides=[[11,23,25,27],[12,24,26,28]];let score=sides.map(s=>s.reduce((n,i)=>n+(lm[i]?.visibility??0),0));return score[0]>=score[1]?sides[0]:sides[1]}
+function bestArm(lm){let arms=[[11,13,15],[12,14,16]];let score=arm=>arm.reduce((total,index)=>total+(lm[index]?.visibility??0),0);return score(arms[0])>=score(arms[1])?arms[0]:arms[1]}
 function visible(lm,ids){return ids.every(i=>lm[i]&&(lm[i].visibility??0)>.45)}
 function feedbackFor(lm){let meta=EX_META[currentExercise]||EX_META['Cable or machine row'],mode=meta.mode;let msg='Pose detected. Move slowly and follow the setup cues above.';let mood='';let measured=null,unit='°',metric='—';let side=bestSide(lm),[sh,hip,knee,ank]=side;
  if(mode==='generic'){return {msg:'Your pose is visible. Use the written technique cues and ask a trainer to check the movement and machine setup. This camera view does not analyse the full exercise.',mood:'',metric:'Tracking',angle:'—',rep:repCount}}
@@ -240,6 +242,17 @@ function feedbackFor(lm){let meta=EX_META[currentExercise]||EX_META['Cable or ma
   if(!visible(lm,[sh,hip,knee]))return {msg:'Frame shoulder, hip and knee in side view, close to floor level.',mood:'warn',metric:'Reposition',angle:'—',rep:repCount};
   measured=smoothAngle(mode,angle(lm[sh],lm[hip],lm[knee]));metric='Hip angle';
   if(measured>=150){msg='At the top: squeeze your glutes, keep ribs down and avoid over-arching your lower back.';mood='good';if(phase==='down')repCount++;phase='up'}else if(measured>=105){msg='Lift your hips by squeezing your glutes. Aim for a comfortable line from shoulders through hips to knees.';phase='down'}else{msg='You are near the bottom. Keep feet planted and move smoothly; do not bounce.';phase='down'}
+ }
+ if(mode==='pushup'){
+  let [armShoulder,elbow,wrist]=bestArm(lm),lineHip=armShoulder===11?23:24,lineAnkle=armShoulder===11?27:28;
+  if(!visible(lm,[armShoulder,elbow,wrist,lineHip,lineAnkle]))return {msg:'Move the phone side-on and frame a shoulder, elbow, wrist, hip and ankle clearly.',mood:'warn',metric:'Reposition',angle:'—',rep:repCount};
+  measured=smoothAngle('pushup',angle(lm[armShoulder],lm[elbow],lm[wrist]));metric='Elbow angle';
+  let bodyLine=smoothAngle('pushupBody',angle(lm[armShoulder],lm[lineHip],lm[lineAnkle]));
+  if(!Number.isFinite(measured)||!Number.isFinite(bodyLine))return {msg:'The side view is unclear. Reposition the phone and keep your visible joints in frame.',mood:'warn',metric:'Reposition',angle:'—',rep:repCount};
+  if(bodyLine<145){msg='Your shoulder, hip and ankle do not appear in a straight line in this side view. Reset, brace gently and use a comfortable variation.';mood='warn'}
+  else if(measured>155){msg='At the top: keep your body long, hands under or slightly wider than shoulders, and begin the next rep with control.';mood='good';if(phase==='down')repCount++;phase='up'}
+  else if(measured<100){msg='You are near the bottom. Keep your body steady and press away from the floor without forcing depth.';mood='good';phase='down'}
+  else{msg='Lower with control. Keep your upper arms at a comfortable angle to your body; stop at a pain-free depth.';phase='down'}
  }
  if(mode==='press'){
   if(!visible(lm,[11,12,13,14,15,16]))return {msg:'Frame both shoulders, elbows and wrists from the front.',mood:'warn',metric:'Reposition',angle:'—',rep:repCount};

@@ -10,7 +10,7 @@ WHAT'S INCLUDED
   * Dumbbell Romanian deadlift
   * Glute bridge
   * Dumbbell shoulder press
-  * Push-up (side-view elbow and body-line estimates, with rough rep counting)
+  * Push-up (side-view elbow and body-line estimates, rough rep counting, optional spoken cues)
 - For other listed exercises it shows your setup reminders and general camera tracking, but does not claim detailed technique analysis.
 - Your workout ticks are saved in this browser on this device. Use Guide > Export progress backup periodically; imports merge with current progress.
 

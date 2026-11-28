@@ -1,7 +1,7 @@
 {
   "name": "Gym Coach",
   "short_name": "Gym Coach",
-  "description": "Beginner gym plan and camera-assisted form cues",
+  "description": "Technique-first beginner workouts, exercise instructions, and conservative camera cues",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

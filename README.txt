@@ -1,65 +1,55 @@
-GYM COACH — MOBILE WEB APP
-==========================
+GYM COACH — BEGINNER FITNESS PWA
+================================
 
-WHAT'S INCLUDED
-- A reusable 4-week, 3-day-per-week beginner gym schedule.
-- Mobile-friendly workout days, set checkboxes and daily habit checklists.
-- Camera-assisted pose skeleton and conservative movement cues for:
-  * Goblet squat
-  * Plank
-  * Dumbbell Romanian deadlift
-  * Glute bridge
-  * Dumbbell shoulder press
-  * Push-up (side-view elbow and body-line estimates, rough rep counting, optional spoken cues)
-- For other listed exercises it shows your setup reminders and general camera tracking, but does not claim detailed technique analysis.
-- Workout ticks and the plan start date are saved in this browser on this device.
-- Use Guide > Export progress backup periodically; imports merge with current progress.
-- Export a backup before changing devices or browsers.
+OVERVIEW
+--------
+Gym Coach is a static, mobile-oriented HTML/CSS/JavaScript progressive web app for learning basic movements, following a three-day full-body plan and keeping a local training log. It is not a medical device, certified personal trainer or validated form-scoring system.
 
-IMPORTANT: CAMERA ACCESS REQUIRES HTTPS
----------------------------------------
-Opening index.html directly from a phone's Downloads folder usually will NOT allow camera access.
-Host this folder on an HTTPS static host, then open the HTTPS URL on your phone.
+BEGINNER PLAN
+-------------
+- Default schedule: Monday Workout A, Wednesday Workout B, Friday Workout C. Change the three days in Home; the app enforces a recovery day between scheduled sessions.
+- Each workout has five movements, two sets by default, controlled repetitions and rests. Week 4 may offer a third set only after two recent top-of-range logs with 3+ reps in reserve and self-confirmed controlled technique and recovery.
+- A session is planned for up to 45 minutes: 5-minute warm-up, 27–30 minutes of strength including rest and transitions, 7 minutes easy cardio and 3 minutes cool-down. Finish early rather than adding volume to fill time.
+- The photographed bench and machine functions are not assumed. The app uses bodyweight squats and a prone W squeeze until staff confirms a stable support. Confirmed equipment is still subject to staff setup demonstrations and safe load selection.
+- No calorie or protein goals, weight-loss promises, failure training or automatic weight increases are prescribed.
 
-EASIEST DEPLOYMENT: GITHUB PAGES
---------------------------------
-1. Create a new GitHub repository (for example: gym-coach-mobile).
-2. Upload all files and folders from this package (index.html, manifest.webmanifest, sw.js, assets/).
-3. In the repository, open Settings > Pages.
-4. Choose Deploy from a branch, select the codex branch and / (root), then Save.
-5. Wait for GitHub Pages to publish the site. Open the generated HTTPS URL on your phone.
-6. Android: open the URL in Chrome > menu (three dots) > Install app / Add to Home screen.
-   iPhone: open the URL in Safari > Share > Add to Home Screen.
+EQUIPMENT INVENTORY
+-------------------
+The inventory in My Gym Equipment is based on the supplied gym photographs. Dumbbells, treadmills, ellipticals and the upright cycle are identifiable. The seated cycle is probable. The padded bench, cable station operation and seated/plate-loaded machine functions need staff verification. Photo references are labels only; original photographs are not copied into the public repository.
 
-FIRST USE
----------
-- The service worker checks the network first for app files and falls back to cached app files when offline. A successful redeploy should update the app when it is next opened online.
-- Keep internet access on the first time you open Form Coach. The MediaPipe JS package,
-  WebAssembly files and pose model are loaded from jsDelivr and Google-hosted model storage.
-- Allow camera permission when prompted.
-- Use a stable phone stand, good lighting and a clear background.
-- Select the correct camera angle shown in the app. Keep your full body visible.
+CAMERA AND PRIVACY
+------------------
+- Camera permission is requested only after the user presses Start camera. Front/rear camera switching is available where the device supports it; changing away from the Form Coach screen stops the stream.
+- MediaPipe Pose Landmarker runs locally in the browser. Approximate camera observations are limited to side-view squat, wall push-up elbow movement, hip hinge, glute bridge and a front-view shoulder/hip level cue during a carry. Optional spoken wall push-up phase cues do not grade form. Rows, bird dog and dead bug use written instruction only.
+- Pose visibility is not a form grade. Camera estimates cannot verify machine setup, load, pain, balance, spinal safety or injury risk. Camera footage is not saved or uploaded by the app.
+- MediaPipe JavaScript/WebAssembly files and the pose model are fetched from jsDelivr and Google-hosted model storage on first use. Those hosts receive normal asset requests.
+- Schedule, set ticks, equipment confirmations and exercise logs are stored in local browser storage on the device. This storage is not encrypted and can be cleared by the browser. JSON export/import is available under Progress; exported files may contain training records and should be stored privately.
 
-SAFETY & LIMITATIONS
+PWA AND GITHUB PAGES
 --------------------
-- This is a prototype and not a certified exercise-form validator, medical device or personal trainer.
-- Pose tracking estimates visible body landmarks. It cannot reliably assess all joints, spinal
-  neutrality, machine setup, actual resistance, pain, balance under load or injury risk.
-- Pose inference runs in this browser; app code does not upload or save camera footage. Runtime and model files load from jsDelivr and Google storage, whose servers receive normal asset requests.
-- Workout ticks stay in this browser in unencrypted local storage. Browsers can clear this data, and GitHub Pages projects under the same account share an origin. Avoid sensitive data.
-- Ask a qualified gym trainer to demonstrate and check each exercise, especially machine setup,
-  before adding weight. Stop if you feel pain, dizziness, chest discomfort or unusual breathlessness.
+All app, manifest, icon and service-worker paths are relative so the project works from the GitHub Pages subdirectory:
+https://pardhug.github.io/gym-coach-mobile/
 
-TECH
-----
-Plain HTML/CSS/JavaScript PWA. MediaPipe Tasks Vision 1.2.3 Pose Landmarker Lite. See THIRD_PARTY_NOTICES.md for its runtime and model license references.
+The service worker caches the app shell, including app.js, and uses a network-first strategy for same-origin files with a cached offline fallback. The shell cache version is incremented when the app changes. The pose model is not cached; first-time camera coaching requires internet access. Camera access requires HTTPS.
 
-SOURCE CODE VISIBILITY
-----------------------
-The app is a static HTML/JavaScript site. Visitors can inspect code delivered to their browser even if the source repository is private. A private repository restricts direct Git access; it does not hide client-side code. This project has no open-source license and grants no general reuse permission.
+Keep the current GitHub Pages source branch unchanged while this feature branch is under review. After the changes are merged into the configured deployment branch, verify the published HTTPS URL before treating the release as live.
 
-Earlier public commits in this repository contain personalized body-scan guidance. The current app has been generalized, but a cleanup commit does not remove that data from Git history. Do not promote this existing repository as a clean public source until its history and visibility are handled. Existing clones or forks cannot be recalled.
+HISTORY COMPATIBILITY
+--------------------
+The prior app stored set completion by array position. Existing ticks stay in local storage and are included in JSON export, but are not reassigned to the new stable exercise IDs because that could label old work incorrectly. New completion keys use date plus stable exercise ID and set number.
 
-REPOSITORY AND SITE VISIBILITY
--------------------------------
-GitHub Pages on GitHub Free requires a public source repository. Eligible paid plans can publish a public Pages site from a private repository. On GitHub Free, making this repo private would unpublish the current site. Confirm the account plan and Pages visibility before changing repository visibility.
+TECH AND LICENSES
+-----------------
+Plain HTML, CSS and JavaScript; MediaPipe Tasks Vision 1.2.3 Pose Landmarker Lite. See THIRD_PARTY_NOTICES.md for runtime and model license references. This repository has no project license granting general reuse rights.
+
+PUBLIC SOURCE AND HISTORY
+-------------------------
+This is a static client-side app, so visitors can inspect code delivered to their browser even if the source repository is private. Earlier public commits in this repository contain personalized body-scan guidance. The current app is generalized, but this feature branch does not rewrite that history. Do not treat the existing public repository as a clean source release until repository visibility and historical data are handled. Previously created clones or forks cannot be recalled.
+
+TEST LIMITS
+-----------
+Source-level checks should include JavaScript parsing, relative-path and manifest checks, service-worker cache checks, and a narrow-screen browser review. Live camera permission, device-specific camera switching, installation and offline behavior must be verified on an HTTPS deployment using the target Android/iOS devices; a local source preview cannot establish those production checks.
+
+SAFETY
+------
+Start with bodyweight or very light resistance and several comfortable repetitions in reserve. Ask gym staff to demonstrate unfamiliar equipment and verify bench stability before use. Stop for pain, dizziness, chest discomfort or unusual breathlessness. Consult a qualified professional for individualized medical or nutrition advice.

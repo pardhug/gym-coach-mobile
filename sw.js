@@ -1,9 +1,10 @@
 const CACHE_PREFIX = 'gym-coach-mobile-shell-';
-const CACHE = `${CACHE_PREFIX}v2`;
+const CACHE = `${CACHE_PREFIX}v3`;
 const LEGACY_CACHE = 'gym-coach-shell-v1';
 const CORE = [
   './',
   './index.html',
+  './app.js',
   './manifest.webmanifest',
   './assets/icon-192.png',
   './assets/icon-512.png',

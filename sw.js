@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'gym-coach-mobile-shell-';
-const CACHE = `${CACHE_PREFIX}v3`;
+const CACHE = `${CACHE_PREFIX}v4`;
 const LEGACY_CACHE = 'gym-coach-shell-v1';
 const CORE = [
   './',

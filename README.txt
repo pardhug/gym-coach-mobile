@@ -2,7 +2,7 @@ GYM COACH — MOBILE WEB APP
 ==========================
 
 WHAT'S INCLUDED
-- The 4-week, 3-day-per-week gym schedule from your Gym day plan.html.
+- A reusable 4-week, 3-day-per-week beginner gym schedule.
 - Mobile-friendly workout days, set checkboxes and daily habit checklists.
 - Camera-assisted pose skeleton and conservative movement cues for:
   * Goblet squat
@@ -12,7 +12,9 @@ WHAT'S INCLUDED
   * Dumbbell shoulder press
   * Push-up (side-view elbow and body-line estimates, rough rep counting, optional spoken cues)
 - For other listed exercises it shows your setup reminders and general camera tracking, but does not claim detailed technique analysis.
-- Your workout ticks are saved in this browser on this device. Use Guide > Export progress backup periodically; imports merge with current progress.
+- Workout ticks and the plan start date are saved in this browser on this device.
+- Use Guide > Export progress backup periodically; imports merge with current progress.
+- Export a backup before changing devices or browsers.
 
 IMPORTANT: CAMERA ACCESS REQUIRES HTTPS
 ---------------------------------------
@@ -43,13 +45,21 @@ SAFETY & LIMITATIONS
 - This is a prototype and not a certified exercise-form validator, medical device or personal trainer.
 - Pose tracking estimates visible body landmarks. It cannot reliably assess all joints, spinal
   neutrality, machine setup, actual resistance, pain, balance under load or injury risk.
-- The live stream is processed in the browser; this app does not upload or save camera footage.
-- Workout progress is stored in unencrypted browser storage. Browser storage can be cleared, and GitHub Pages projects under the same account share an origin; do not store sensitive information.
-  The third-party model/runtime files are downloaded when needed. MediaPipe's own privacy notice
-  describes on-device input processing and separate API usage metrics.
+- Pose inference runs in this browser; app code does not upload or save camera footage. Runtime and model files load from jsDelivr and Google storage, whose servers receive normal asset requests.
+- Workout ticks stay in this browser in unencrypted local storage. Browsers can clear this data, and GitHub Pages projects under the same account share an origin. Avoid sensitive data.
 - Ask a qualified gym trainer to demonstrate and check each exercise, especially machine setup,
   before adding weight. Stop if you feel pain, dizziness, chest discomfort or unusual breathlessness.
 
 TECH
 ----
-Plain HTML/CSS/JavaScript PWA. MediaPipe Tasks Vision 1.2.3 Pose Landmarker Lite.
+Plain HTML/CSS/JavaScript PWA. MediaPipe Tasks Vision 1.2.3 Pose Landmarker Lite. See THIRD_PARTY_NOTICES.md for its runtime and model license references.
+
+SOURCE CODE VISIBILITY
+----------------------
+The app is a static HTML/JavaScript site. Visitors can inspect code delivered to their browser even if the source repository is private. A private repository restricts direct Git access; it does not hide client-side code. This project has no open-source license and grants no general reuse permission.
+
+Earlier public commits in this repository contain personalized body-scan guidance. The current app has been generalized, but a cleanup commit does not remove that data from Git history. Do not promote this existing repository as a clean public source until its history and visibility are handled. Existing clones or forks cannot be recalled.
+
+REPOSITORY AND SITE VISIBILITY
+-------------------------------
+GitHub Pages on GitHub Free requires a public source repository. Eligible paid plans can publish a public Pages site from a private repository. On GitHub Free, making this repo private would unpublish the current site. Confirm the account plan and Pages visibility before changing repository visibility.

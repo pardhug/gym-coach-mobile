@@ -1,4 +1,4 @@
-﻿/* Gym Coach: conservative beginner plan, local history, and camera observations. */
+/* Gym Coach: conservative beginner plan, local history, and camera observations. */
 'use strict';
 const DAY_NAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const KEYS={ticks:'gymCoachMobile:workoutTicks:v1',legacy:'gymCoachTicks',start:'gymCoachMobile:planStart:v1',schedule:'gymCoachMobile:schedule:v1',equipment:'gymCoachMobile:equipmentConfirm:v1',equipmentNotes:'gymCoachMobile:equipmentNotes:v1',logs:'gymCoachMobile:exerciseLog:v1',mods:'gymCoachMobile:substitutions:v1'};
